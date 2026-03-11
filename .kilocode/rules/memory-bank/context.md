@@ -1,87 +1,74 @@
-# Active Context: Next.js Starter Template
+# Active Context: Phantom Inventory Detection with Federated Learning
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Federated Learning System Implemented
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+A complete federated learning system for detecting phantom inventory in retail supply chains has been built. The system uses FedAvg to aggregate model weights from multiple store clients without sharing raw data.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Analyze requirements for federated learning phantom inventory detection
+- [x] Create project structure and Python backend for federated learning
+- [x] Implement FedAvg algorithm and model aggregation
+- [x] Build Next.js frontend for dataset upload and visualization
+- [x] Create local model training script for each client
+- [x] Implement API endpoints for weight exchange between clients and server
+- [x] Add visualization for phantom inventory detection results
+- [x] Verify TypeScript and ESLint checks pass
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| `federated_learning/core.py` | FL algorithms, FedAvg, models, clients | ✅ Ready |
+| `federated_learning/api.py` | Flask API server | ✅ Ready |
+| `federated_learning/requirements.txt` | Python dependencies | ✅ Ready |
+| `src/app/page.tsx` | Main dashboard | ✅ Ready |
+| `src/components/FederationDiagram.tsx` | Visualize FL architecture | ✅ Ready |
+| `src/components/ClientCard.tsx` | Store client cards | ✅ Ready |
+| `src/components/ResultsChart.tsx` | Detection results charts | ✅ Ready |
+| `src/components/TrainingLog.tsx` | Training logs | ✅ Ready |
+| `src/components/UploadModal.tsx` | Dataset upload modal | ✅ Ready |
+| `README.md` | Project documentation | ✅ Ready |
 
 ## Current Focus
 
-The template is ready. Next steps depend on user requirements:
+The project is complete. Users can:
+1. Start the Flask server (`python federated_learning/api.py`)
+2. Start the Next.js frontend (`bun dev`)
+3. Upload datasets or create sample data
+4. Train local models on each store's data
+5. Run FedAvg to aggregate model weights
+6. Detect phantom inventory across all stores
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## How Federated Learning Works
 
-## Quick Start Guide
+1. **Dataset Upload**: Each store uploads their inventory data (CSV/Excel)
+2. **Local Training**: Each client trains a PyTorch neural network locally
+3. **Weight Sharing**: Only model weights (not raw data) are sent to the server
+4. **FedAvg**: Server aggregates weights using weighted averaging
+5. **Global Model**: Updated model is distributed back to all clients
+6. **Detection**: Run detection to find phantom inventory
 
-### To add a new page:
+## Key Technologies
 
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+- **Frontend**: Next.js 16, React 19, Tailwind CSS 4
+- **Backend**: Flask, Python
+- **ML**: PyTorch, scikit-learn
+- **Algorithm**: Federated Averaging (FedAvg)
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| Initial | Next.js starter template created |
+| Current | Added complete federated learning system for phantom inventory detection |
+
+## Pending Improvements
+
+- [ ] Add authentication for multi-tenant use
+- [ ] Add more ML models (Random Forest, XGBoost)
+- [ ] Add differential privacy for enhanced privacy
+- [ ] Add model versioning and rollback
+- [ ] Add real-time websocket updates
